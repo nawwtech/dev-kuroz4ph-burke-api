@@ -4,8 +4,8 @@ const path = require("path")
 const app = express()
 const PORT = process.env.PORT || 3000
 
-app.use(express.json())
-app.use(express.urlencoded({ extended:true }))
+app.use(express.json({ limit: "100kb" }))
+app.use(express.urlencoded({ extended:true, limit: "100kb" }))
 
 app.use((req,res,next)=>{
 
@@ -25,6 +25,14 @@ app.use(
 )
 
 // ===== ROUTES =====
+
+app.use("/api/weather", require("./routes/weather"))
+app.use("/api/currency", require("./routes/currency"))
+app.use("/api/anime", require("./routes/anime"))
+app.use("/api/github", require("./routes/github"))
+app.use("/api/text", require("./routes/texttools"))
+app.use("/api/translate", require("./routes/translate"))
+app.use("/api/quote", require("./routes/quote"))
 
 app.use(
   "/api/search",
@@ -93,16 +101,25 @@ app.get("/api",(req,res)=>{
 
     status:true,
     creator:"Kuroz4ph",
-    dashboard:"Cyberpunk API",
+    version:"3.0.0",
+    dashboard:"KUROZ4PH API",
 
     endpoints:{
+      weather:"/api/weather?city=Jakarta",
+      currency:"/api/currency?from=USD&to=IDR&amount=1",
+      anime:"/api/anime?q=naruto",
+      anime_detail:"/api/anime/20",
+      github:"/api/github?user=torvalds",
+      translate:"/api/translate?text=hello&from=en&to=id",
+      quote:"/api/quote",
+      text:"/api/text?action=length&text=hello",
       search:"/api/search?q=oasis",
       play:"/api/play?url=https://soundcloud.com/...",
       qr:"/api/qr?text=hello",
       githubstalk:"/api/githubstalk?user=torvalds",
       cphoto:"/api/cphoto?text=anime",
       waktusholat:"/api/waktusholat?zone=wib",
-      trackphone:"/api/trackphone?phone=0821xxxx",
+      trackphone:"/api/trackphone?phone=0821xxxx (prefix only; no GPS tracking)",
       parsephone:"/api/parsephone?phone=0821xxxxxxxxx",
       parsenik:"/api/parsenik?nik=35xxxxxxxxxx"
     }
