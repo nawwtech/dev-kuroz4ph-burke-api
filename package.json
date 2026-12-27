@@ -1,12 +1,11 @@
 {
   "name": "kuroz4ph-api",
-  "version": "3.0.0",
-  "description": "KUROZ4PH API v3.0.0 - live data and Telegram bot utilities",
+  "version": "2.0.0",
+  "description": "Modern REST API Dashboard",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
-    "dev": "node app.js",
-    "test": "node --test test.js"
+    "dev": "node app.js"
   },
   "dependencies": {
     "axios": "^1.7.2",
