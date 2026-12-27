@@ -9,19 +9,20 @@ router.get("/", async (req, res) => {
 
   const user = req.query.user
 
-  if (!user) {
+  if (!user || !/^[a-zA-Z0-9-]{1,39}$/.test(user)) {
     return res.status(400).json({
       status: false,
-      message: "Masukkan username"
+      message: "Masukkan username GitHub yang valid"
     })
   }
 
   try {
     const response = await axios.get(
-      `https://api.github.com/users/${user}`,
+      `https://api.github.com/users/${encodeURIComponent(user)}`,
       {
         headers: {
-          "User-Agent": "Kuroz4ph-API"
+          "User-Agent": "Kuroz4ph-API",
+          "Accept": "application/vnd.github+json"
         }
       }
     )
