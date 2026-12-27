@@ -10,7 +10,7 @@ async function getClientID() {
 
   const assetUrls = html.data.match(
     /https:\/\/a-v2\.sndcdn\.com\/assets\/.*?\.js/g
-  ) || []
+  )
 
   for (const asset of assetUrls) {
     try {
