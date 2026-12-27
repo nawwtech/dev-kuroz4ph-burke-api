@@ -1,0 +1,2 @@
+const express=require('express');const axios=require('axios');const router=express.Router();
+router.get('/',async(req,res)=>{try{const r=await axios.get('https://dummyjson.com/quotes/random',{timeout:8000});res.json({status:true,creator:'Kuroz4ph',source:'DummyJSON',result:{id:r.data.id,quote:r.data.quote,author:r.data.author}});}catch(e){res.status(502).json({status:false,message:'Quote service sedang tidak tersedia.'});}});module.exports=router;
