@@ -1,91 +1,155 @@
 [
   {
-    "name":"SoundCloud Search",
-    "method":"GET",
-    "endpoint":"/api/search?q=",
-    "description":"Search SoundCloud tracks realtime",
-    "type":"json",
-    "category":"search",
-    "param":"oasis"
+    "name": "Weather",
+    "method": "GET",
+    "endpoint": "/api/weather?city=Jakarta",
+    "description": "Live weather and 3-day forecast",
+    "type": "json",
+    "category": "utilities",
+    "param": "Jakarta"
   },
-
   {
-    "name":"Play Music",
-    "method":"GET",
-    "endpoint":"/api/play?url=",
-    "description":"Direct MP3 SoundCloud stream",
-    "type":"audio",
-    "category":"downloader",
-    "param":"https://soundcloud.com/..."
+    "name": "Currency",
+    "method": "GET",
+    "endpoint": "/api/currency?from=USD&to=IDR&amount=1",
+    "description": "Latest exchange rate conversion",
+    "type": "json",
+    "category": "utilities",
+    "param": "USD to IDR"
   },
-
   {
-    "name":"QR Generator",
-    "method":"GET",
-    "endpoint":"/api/qr?text=",
-    "description":"Generate QR image instantly",
-    "type":"image",
-    "category":"tools",
-    "param":"hello"
+    "name": "Anime Search",
+    "method": "GET",
+    "endpoint": "/api/anime?q=naruto",
+    "description": "Search anime titles via Jikan",
+    "type": "json",
+    "category": "search",
+    "param": "naruto"
   },
-
   {
-    "name":"GitHub Stalker",
-    "method":"GET",
-    "endpoint":"/api/githubstalk?user=",
-    "description":"GitHub profile information",
-    "type":"json",
-    "category":"tools",
-    "param":"torvalds"
+    "name": "Anime Detail",
+    "method": "GET",
+    "endpoint": "/api/anime/20",
+    "description": "Anime detail by MyAnimeList ID",
+    "type": "json",
+    "category": "search",
+    "param": "20"
   },
-
   {
-    "name":"AI CPhoto",
-    "method":"GET",
-    "endpoint":"/api/cphoto?text=",
-    "description":"AI image generator",
-    "type":"image",
-    "category":"ai",
-    "param":"anime"
+    "name": "GitHub Repositories",
+    "method": "GET",
+    "endpoint": "/api/github?user=torvalds",
+    "description": "Latest public repositories for a GitHub user",
+    "type": "json",
+    "category": "tools",
+    "param": "torvalds"
   },
-
   {
-    "name":"Waktu Sholat",
-    "method":"GET",
-    "endpoint":"/api/waktusholat?zone=",
-    "description":"Realtime prayer schedule",
-    "type":"json",
-    "category":"utilities",
-    "param":"wib"
+    "name": "Translate",
+    "method": "GET",
+    "endpoint": "/api/translate?text=hello&from=en&to=id",
+    "description": "Translate short text",
+    "type": "json",
+    "category": "telegram",
+    "param": "hello"
   },
-
   {
-    "name":"Track Phone",
-    "method":"GET",
-    "endpoint":"/api/trackphone?phone=",
-    "description":"GPS tracking dengan satelit & 15K BTS database",
-    "type":"json",
-    "category":"tools",
-    "param":"0821123456789"
+    "name": "Random Quote",
+    "method": "GET",
+    "endpoint": "/api/quote",
+    "description": "Random quote for bot replies",
+    "type": "json",
+    "category": "telegram",
+    "param": ""
   },
-
   {
-    "name":"Parse Phone",
-    "method":"GET",
-    "endpoint":"/api/parsephone?phone=",
-    "description":"Parse nomor HP - operator detection, validation, digit sum analysis",
-    "type":"json",
-    "category":"tools",
-    "param":"0821123456789"
+    "name": "Text Tools",
+    "method": "GET",
+    "endpoint": "/api/text?action=length&text=hello",
+    "description": "Text transforms and Base64 utilities",
+    "type": "json",
+    "category": "telegram",
+    "param": "hello"
   },
-
   {
-    "name":"Parse NIK",
-    "method":"GET",
-    "endpoint":"/api/parsenik?nik=",
-    "description":"Parse KTP/NIK - extract gender, age, location, complete validation",
-    "type":"json",
-    "category":"tools",
-    "param":"3502234512920001"
+    "name": "SoundCloud Search",
+    "method": "GET",
+    "endpoint": "/api/search?q=oasis",
+    "description": "Search SoundCloud tracks",
+    "type": "json",
+    "category": "search",
+    "param": "oasis"
+  },
+  {
+    "name": "Play Music",
+    "method": "GET",
+    "endpoint": "/api/play?url=https://soundcloud.com/...",
+    "description": "SoundCloud audio stream",
+    "type": "json",
+    "category": "downloader",
+    "param": "https://soundcloud.com/..."
+  },
+  {
+    "name": "QR Generator",
+    "method": "GET",
+    "endpoint": "/api/qr?text=hello",
+    "description": "Generate QR image",
+    "type": "json",
+    "category": "tools",
+    "param": "hello"
+  },
+  {
+    "name": "GitHub Stalk",
+    "method": "GET",
+    "endpoint": "/api/githubstalk?user=torvalds",
+    "description": "GitHub profile information",
+    "type": "json",
+    "category": "tools",
+    "param": "torvalds"
+  },
+  {
+    "name": "AI CPhoto",
+    "method": "GET",
+    "endpoint": "/api/cphoto?text=anime",
+    "description": "Image generator integration",
+    "type": "json",
+    "category": "ai",
+    "param": "anime"
+  },
+  {
+    "name": "Prayer Times",
+    "method": "GET",
+    "endpoint": "/api/waktusholat?zone=wib",
+    "description": "Legacy fixed timezone schedule; not live",
+    "type": "json",
+    "category": "utilities",
+    "param": "wib"
+  },
+  {
+    "name": "Track Phone",
+    "method": "GET",
+    "endpoint": "/api/trackphone?phone=082112345678",
+    "description": "Prefix/operator lookup only; no location tracking",
+    "type": "json",
+    "category": "tools",
+    "param": "082112345678"
+  },
+  {
+    "name": "Parse Phone",
+    "method": "GET",
+    "endpoint": "/api/parsephone?phone=082112345678",
+    "description": "Normalize Indonesian phone number and detect prefix",
+    "type": "json",
+    "category": "tools",
+    "param": "082112345678"
+  },
+  {
+    "name": "Parse NIK",
+    "method": "GET",
+    "endpoint": "/api/parsenik?nik=",
+    "description": "Parse NIK structure; masked output; not government verification",
+    "type": "json",
+    "category": "tools",
+    "param": ""
   }
 ]
